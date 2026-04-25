@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='about.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='boss.jpg') }}" type="image/x-icon">
+</head>
+<body>
+    <div id="head">
+        <a href="{{ url_for('navigate_library', m=1) }}">Home</a>
+        <p><p></p></p>
+        <a href="{{ url_for('navigate_library', m=2) }}">Department Login</a>
+        <p><p></p></p>
+        <a href="{{ url_for('navigate_library', m=9) }}">Student Login</a>
+        <p><p></p></p>
+        <a href="{{ url_for('navigate_library', m=3) }}">About</a>
+    </div>
+    <div id="content">
+        <h4>DEPARTMENT OF AI&ML</h4>
+        <div id="dep">
+            <div class="image-container">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="Image 4">
+                <h5><a href="https://www.jnnce.ac.in/jnndemo/depaiml.html">ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING</a></h5>
+                <p>AI and ML is one of the most disruptive technologies impacting the future of every industry.AI driven technology has been instrumental in reinventing human lifestyle and demand for engineers trained in these technologies is rapidly growing.This program produces skilled engineers which could open the doors to an exciting career.</p>
+            </div>
+            <div class="image-container">
+                <h5>GUIDE</h5>
+                <img src="{{ url_for('static', filename='che.jpg') }}" alt="Image 5">
+                <p>Dr. CHETAN K R<br>PROFESSOR and HEAD<br>Dept. of AIML<br>CONTACT NO: 9900923050<br>EMAIL: hod_aiml@jnnce.ac.in</p>
+            </div>
+        </div>        
+        <h4>OUR TEAM</h4><br>
+        <div id="idimg">
+            <div class="image-container">
+                <img src="{{ url_for('static', filename='praveen.jpg') }}" alt="Image 2">
+                <p>N PRAVEEN KUMAR<br>Dept. of AIML<br>USN:4JN21AI028<br>CONTACT NO:9019872743<br></p>
+            </div>
+            <div class="image-container">
+                <img src="{{ url_for('static', filename='tar.jpg') }}" alt="Image 1">
+                <p>TARUN K HILLODI<br>Dept. of AIML<br>USN:4JN21AI055<br>CONTACT NO:8867049677<br></p>
+            </div>
+            <div class="image-container">
+                <img src="{{ url_for('static', filename='BAHT.jpg') }}" alt="Image 3">
+                <p>PRAMATH C BHAT<br> Dept. of AIML<br>USN:4JN21AI033<br>CONTACT NO:8951715421<br></p>
+            </div>
+            <div class="image-container">
+                <img src="{{ url_for('static', filename='NAV.jpg') }}" alt="Image 4">
+                <p>NAVANEETH V MUNAVALLI<br>Dept. of AIML<br>USN:4JN21AI029<br>CONTACT NO:8431250499<br></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

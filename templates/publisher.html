@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="icon" href="{{ url_for('static', filename='c.png') }}" type="image/x-icon">
+</head>
+<body>
+    <div id="head">
+        <a href="{{ url_for('navigate_library', m=4) }}">LENDING</a>
+        <p></p><p></p><p></p><p></p>
+        <a href="{{ url_for('navigate_library', m=5) }}">RETURN</a>
+        <p></p><p></p><p></p><p>
+        <a href="{{ url_for('navigate_library', m=6) }}">BOOK MANAGEMENT</a>
+        <p></p><p></p><p></p><p></p>
+        <a href="{{ url_for('navigate_library', m=10) }}">PUBLISHER MANAGEMENT</a>
+        <p></p><p></p><p></p><p></p>
+        <a href="{{ url_for('navigate_library', m=7) }}">STUDENT MANAGEMENT</a>
+        <p></p><p></p><p></p><p></p>
+        <a href="{{ url_for('navigate_library', m=8) }}">LOGS</a>
+    </div>
+    <div id="content">
+        <div id="addPublisher">
+            <form>
+                <h4>ADD PUBLISHER</h4> 
+                PUB Id:<input type="number" id="pid" name="pid" required><br>
+                PUB NAME:<input type="text" id="pname" name="pname" required><br>
+                <button type="button" id="addPublisherBtn">ADD PUBLISHER</button>
+            </form>            
+        </div>
+        <div id="viewPublisher">
+            <h4>View Publisher Details</h4>
+         
+        </div>
+    </div>
+    <div id="footer">
+        <p1>DEPARTMENT OF AIML</p1><br>
+        <a id="logoutText" href="{{ url_for('navigate_library', m=1) }}">Logout</a>
+    </div>
+
+<script>
+    $(document).ready(function() {
+        loadPublishers();
+
+        $("#addPublisherBtn").click(function() {
+            var pid = $('#pid').val();
+            var pname = $('#pname').val();
+
+            $.ajax({
+                url: 'http://127.0.0.1:5000/add_pub', 
+                type: 'POST',
+                data: {pid: pid, pname: pname},
+                success: function(data) {
+                    alert(data); 
+                    loadPublishers(); 
+                    location.reload();
+                }
+            });
+        });
+
+        function loadPublishers() {
+            $.ajax({
+                url: 'http://127.0.0.1:5000/showpub', 
+                type: 'POST',
+                success: function(data) {
+                    $('#viewPublisher').html(data); 
+                }
+            });
+        }
+    });
+</script>
+    
+</body>
+</html>

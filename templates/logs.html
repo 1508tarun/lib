@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='c.png') }}" type="image/x-icon">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</head>
+<body>
+    <div id="head">
+            <a href="{{ url_for('navigate_library', m=4) }}">LENDING</a>
+            <a href="{{ url_for('navigate_library', m=5) }}">RETURN</a>
+            <a href="{{ url_for('navigate_library', m=6) }}">BOOK MANAGEMENT</a>
+            <a href="{{ url_for('navigate_library', m=10) }}">PUBLISHER MANAGEMENT</a>
+            <a href="{{ url_for('navigate_library', m=7) }}">STUDENT MANAGEMENT</a>
+            <a href="{{ url_for('navigate_library', m=8) }}">LOGS</a>
+    </div>
+    <div id="content">
+        <div id="viewLendedBooks">
+            <h4>Lended Book Details</h4>
+            <table border="5" id="lendedBooksTable">
+                <tr>
+                    <th>Student USN</th>
+                    <th>Book ISBN</th>
+                    <th>Due Date</th>
+                    <th>Date Out</th>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div id="footer">
+        <p1>DEPARTMENT OF AIML</p1><br>
+        <a id="logoutText" href="{{ url_for('navigate_library', m=1) }}">Logout</a>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            loadLendedBooks();
+    
+            function loadLendedBooks() {
+                $.ajax({
+                    url: 'http://127.0.0.1:5000/lentbookshow',
+                    type: 'GET',
+                    success: function(data) {
+                        data.sort(function(a, b) {
+                            return new Date(a.DATE_DUE) - new Date(b.DATE_DUE);
+                        });
+    
+                        var table = $('#lendedBooksTable');
+                        $.each(data, function(index, book) {
+                            table.append('<tr><td>' + book.USN + '</td><td>' + book.ISBN + '</td><td>' + book.DATE_DUE + '</td><td>' + book.DATE_OUT + '</td></tr>');
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+    
+</body>
+</html>

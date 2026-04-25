@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='c.png') }}" type="image/x-icon">
+    <script>
+        function calculateDueDate() {
+            var lendingDate = new Date();
+            lendingDate.setDate(lendingDate.getDate() + 10);
+            var dd = String(lendingDate.getDate()).padStart(2, '0');
+            var mm = String(lendingDate.getMonth() + 1).padStart(2, '0');
+            var yyyy = lendingDate.getFullYear();
+            lendingDate = yyyy + '-' + mm + '-' + dd;
+            document.getElementById("dueDateInput").value = lendingDate;
+        }
+        window.onload = calculateDueDate;
+    </script>
+</head>
+<body>
+    <div id="head">
+        <a href="{{ url_for('navigate_library', m=4) }}">LENDING</a>
+        <a href="{{ url_for('navigate_library', m=5) }}">RETURN</a>
+        <a href="{{ url_for('navigate_library', m=6) }}">BOOK MANAGEMENT</a>
+        <a href="{{ url_for('navigate_library', m=10) }}">PUBLISHER MANAGEMENT</a>
+        <a href="{{ url_for('navigate_library', m=7) }}">STUDENT MANAGEMENT</a>
+        <a href="{{ url_for('navigate_library', m=8) }}">LOGS</a>
+    </div>
+    <div id="content">
+        <label>
+        <h4>LEND BOOK</h4><br><br><br>
+        <label for="usn">Choose a USN:
+            <select name="usn" id="usn" required></select><br><br><br>
+        <label for="isbn">Choose a BookId:
+            <select name="isbn" id="isbn" required></select>
+        </label><br><br><br>
+        <form id="lendBookForm" method="post">
+            <label for="dueDateInput">Due date (auto):</label><br>
+            <input type="date" id="dueDateInput" name="dueDateInput" readonly>
+            <br><br><input type="button" value="Submit" id="submitButton">
+        </form>
+        </label>
+        </label>
+    </div>
+    <div id="footer">
+        <p1>DEPARTMENT OF AIML</p1><br>
+        <a id="logoutText" href="{{ url_for('navigate_library', m=1) }}">Logout</a>
+    </div>
+</body>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+    $(document).ready(function() {
+        loadStudents();
+        loadBooks();
+
+        function loadStudents() {
+            $.ajax({
+                url: 'http://127.0.0.1:5000/getstudents',
+                type: 'POST',
+                success: function(data) {
+                    $('#usn').html(data);
+                }
+            });
+        }
+        
+
+        function loadBooks() {
+            $.ajax({
+                url: 'http://127.0.0.1:5000/book_show',
+                type: 'POST',
+                success: function(data) {
+                    $('#isbn').html(data);
+                }
+            });
+        }
+
+        $('#submitButton').click(function() {
+            lendBook();
+        });
+
+        function lendBook() {
+            var usn = $('#usn').val();
+            var isbn = $('#isbn').val();
+            var dueDate = $('#dueDateInput').val();
+
+            $.ajax({
+                url: 'http://127.0.0.1:5000/lend_book',
+                type: 'POST',
+                data: {
+                    'usn': usn,
+                    'isbn': isbn,
+                    'dueDate': dueDate
+                },
+                success: function(data) {
+                    alert(data);
+                    location.reload();
+                },
+                error: function(xhr, status, error) {
+                    alert(xhr.responseText);
+                }
+            });
+        }
+    });
+</script>
+</html>

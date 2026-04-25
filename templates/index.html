@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='c.png') }}" type="image/x-icon">
+</head>
+<body>
+    <div id="head">
+        <a href="{{ url_for('navigate_library', m=1) }}">Home</a>
+        <p><p></p></p>
+        <a href="{{ url_for('navigate_library', m=2) }}">Department Login</a>
+        <p><p></p></p>
+        <a href="{{ url_for('navigate_library', m=9) }}">Student Login</a>
+        <p><p></p></p>
+        <a href="{{ url_for('navigate_library', m=3) }}">About</a>
+    </div>
+    <div id="content">
+        <h1>Welcome to Department Library Management System</h1>
+        <div>
+            <p2>
+                This is a library management system which helps the Department to lend books to Student's,
+                which helps in their curriculum. 
+            </p2>
+        </div>
+    </div>
+    <div id="footer">
+        <p1>Department of AIML</p1>
+
+    </div>
+
+
+</body>
+</html>

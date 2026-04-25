@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Library Management System</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='stumange.css') }}">
+        <link rel="icon" href="{{ url_for('static', filename='c.png') }}" type="image/x-icon">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    </head>
+    <body>
+        <div id="head">
+            <a href="{{ url_for('navigate_library', m=4) }}">LENDING</a>
+            <p></p><p></p><p></p><p></p>
+            <a href="{{ url_for('navigate_library', m=5) }}">RETURN</a>
+            <p></p><p></p><p></p><p>
+            <a href="{{ url_for('navigate_library', m=6) }}">BOOK MANAGEMENT</a>
+            <p></p><p></p><p></p><p></p>
+            <a href="{{ url_for('navigate_library', m=10) }}">PUBLISHER MANAGEMENT</a>
+            <p></p><p></p><p></p><p></p>
+            <a href="{{ url_for('navigate_library', m=7) }}">STUDENT MANAGEMENT</a>
+            <p></p><p></p><p></p><p></p>
+            <a href="{{ url_for('navigate_library', m=8) }}">LOGS</a>
+        </div>
+    <div id="content">
+        <div id="addStudent">
+            <form action="/add_student" method="post">
+                <h4>ADD STUDENT</h4> 
+                USN:<input type="text" id="usn" name="usn" required><br>
+                NAME:<input type="text" id="sname" name="sname" required><br>
+                EMAIL:<input type="text" id="mail" name="mail" required><br>
+                SEM:<input type="number" id="sem" name="sem" required><br>
+                PASSWORD:<input type="password" id="pwd" name="pwd" required><br>
+                <button type="submit" id="newstu">ADD STUDENT</button>
+            </form>
+        </div>
+        <div id="viewStu">
+            <h4>View Student Details</h4>
+           
+        </div>
+    </div>
+    <div id="footer">
+        <p1>DEPARTMENT OF AIML</p1><br>
+        <a id="logoutText" href="{{ url_for('navigate_library', m=1) }}">Logout</a>
+    </div>
+</body>\
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+     $(document).ready(function() {
+        loadstu();
+        $('#newstu').click(function(event) {
+            event.preventDefault(); 
+            var usn = $('#usn').val();
+            var sname = $('#sname').val();
+            var mail = $('#mail').val();
+            var sem = $('#sem').val();
+            var pwd = $('#pwd').val();
+
+            $.ajax({
+                url: 'http://127.0.0.1:5000/add_student',
+                type: 'POST',
+                data: {usn:usn, sname:sname, mail:mail, sem:sem, pwd:pwd},
+                success: function(data){
+                    alert(data);
+                    loadstu();
+                    location.reload();
+                }
+            });
+        });
+        function loadstu(){
+            $.ajax({
+             url: 'http://127.0.0.1:5000/stushow',
+             type: 'POST',
+             success: function(data){
+               $('#viewStu').html(data);
+             }
+            });
+        }
+    });
+</script>
+</html>

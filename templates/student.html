@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Books Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='STU.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='c.png') }}" type="image/x-icon">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1>Welcome, Student!</h1>
+        <button onclick="showBooks()">View My Books</button>
+    </header>
+
+    <div id="booksTable">
+        <table>
+            <tr>
+                <th>Book ID</th>
+                <th>Date Out</th>
+                <th>Date Due</th>
+                <th>Return Date</th>
+            </tr>
+            <tbody>
+                <!-- Books data will be inserted here -->
+            </tbody>
+        </table>
+    </div>
+
+    <div id="logout">
+        <a href="{{ url_for('navigate_library', m=1) }}">Logout</a>
+    </div>
+
+    <input type="hidden" id="loginUsn" name="usn" value="{{ session.usn }}"> 
+
+    <script>
+      function showBooks() {
+        var booksTable = document.getElementById('booksTable');
+        booksTable.style.display = 'block';
+      }
+
+      $(document).ready(function() {
+            lentBooks();
+
+        function lentBooks() {
+          var usn = $('#loginUsn').val(); 
+            $.ajax({
+                url: 'http://127.0.0.1:5000/student',
+                type: 'GET',
+                data: { usn: usn },
+                success: function(data) {
+                    var table = $('#booksTable');
+                    $.each(data, function(index, lending) {
+                        var returnDate = lending.RETURN_DATE !== null ? lending.RETURN_DATE : 'N/A';
+                        var dateDue = lending.DATE_DUE !== null ? lending.DATE_DUE : 'N/A';
+                        table.append('<tr><td>' + lending.ISBN + '</td><td>' + lending.DATE_OUT + '</td><td>' + lending.DATE_DUE + '</td><td>'+ lending.RETURN_DATE + '</td></tr>'); 
+                    });
+                }
+            });
+        };
+    });
+
+    $('button').click(function() {
+        $(this).hide();
+    });
+    </script>
+</body>
+
+</html>

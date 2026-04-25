@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System - Return Book</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link rel="icon" href="{{ url_for('static', filename='c.png') }}" type="image/x-icon">
+</head>
+<body>
+<div id="head">
+    <a href="{{ url_for('navigate_library', m=4) }}">LENDING</a>
+    <a href="{{ url_for('navigate_library', m=5) }}">RETURN</a>
+    <a href="{{ url_for('navigate_library', m=6) }}">BOOK MANAGEMENT</a>
+    <a href="{{ url_for('navigate_library', m=10) }}">PUBLISHER MANAGEMENT</a>
+    <a href="{{ url_for('navigate_library', m=7) }}">STUDENT MANAGEMENT</a>
+    <a href="{{ url_for('navigate_library', m=8) }}">LOGS</a>
+</div>
+<div id="content">
+    <form id="returnForm">
+        <h4>RETURN BOOK</h4><br><br><br>
+        <label for="usn">Choose a USN:
+            <select name="usn" id="usn" required></select>
+        </label><br><br><br>
+        <label for="isbn">Choose a Book :
+            <select name="isbn" id="isbn" required></select>
+        </label><br><br><br>
+        <button type="button" id="returnButton">RETURN BOOK</button>
+    </form>
+</div>
+<div id="footer">
+    <p1>DEPARTMENT OF AIML</p1><br>
+    <a id="logoutText" href="{{ url_for('navigate_library', m=1) }}">Logout</a>
+</div>
+<script>
+    $(document).ready(function() {
+        loadUSNs();
+
+        function loadUSNs() {
+            $.ajax({
+                url: '/getlendingusns',
+                type: 'GET',
+                success: function(data) {
+                    $('#usn').html(data);
+                    $('#usn').trigger('change');
+                }
+            });
+        }
+
+        $('#usn').change(function() {
+            var usn = $(this).val();
+            $.ajax({
+                url: '/getlendingbooks',
+                type: 'POST',
+                data: { usn: usn },
+                success: function(data) {
+                    $('#isbn').html(data);
+                }
+            });
+        });
+
+        $('#returnButton').click(function() {
+            var usn = $('#usn').val();
+            var isbn = $('#isbn').val(); 
+            $.ajax({
+                url: '/return_book',
+                type: 'POST',
+                data: { usn: usn, isbn: isbn },
+                success: function(data) {
+                    alert(data);
+                    loadUSNs(); 
+                    location.reload();
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>

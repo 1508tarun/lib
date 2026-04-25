@@ -1,0 +1,256 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    size: 100px;
+}
+body{
+    height: 100vh;
+    background: #282a36;
+  place-items: center;
+}
+#head{
+    height: 10vh;
+    background-color: black;
+    color: white;
+    display: flex;
+    align-items: center;
+    place-content: center;
+}
+#head a{
+    margin-right: 20px;
+    color: aqua;
+    color: aqua;
+}
+#head p:hover{
+    color: aquamarine;
+}
+#content{
+    height: 85vh;
+    background-image: url("/static/132.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100%;
+    display: grid;
+    text-align: center;
+    place-items: center;
+}
+#content form{
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+#content #login{
+    height: 70vh;
+    width: 40vw;
+    background-color: rgba(240, 248, 255, 0.662);
+    display: flex;
+    flex-direction: column;
+    color: black;
+    border-radius: 10px;
+}
+#login h3{
+    margin-left: 37%;
+    width: 25%;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+#login input{
+    height: 40px;
+    width: 80%;
+    margin: 10px 20px;
+    background-color: black;
+    color: white;
+    border-radius: 5px;
+}
+#login button{
+    margin-top: 10px;
+    border: none;
+    margin-bottom: 10px;
+    margin-left: 40%;
+    height: 40px;
+    width: 20%;
+    border-radius: 5px;
+    background-color: cadetblue;
+    font-size: medium;
+    cursor: pointer;
+}
+#login p{
+    margin: 10px 20px;
+    font-size: 17px;
+    text-align: center;
+}
+#login span{
+    color: blue;
+    cursor: pointer;
+}
+#footer{
+    height: 5vh;
+    background-color: black;
+    text-align: center;
+}
+h1{
+    font-size: 50px;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    color:whitesmoke;
+}
+label{
+    text-align: left;
+    color:rgb(247, 5, 65);
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 20px;
+}
+p1{
+    color: cornsilk;
+    font-size:medium;
+    font-weight: bold;
+}
+content button{
+    size: 20px  ;
+}
+.sb{
+    width: 100px;
+    height: 30px;
+}
+form{
+    place-content:center;
+    color:rgb(247, 5, 65);
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 20px;
+}
+.rb{
+    width: 100px;
+    height: 30px;
+}
+ button rb{
+    place-items: center;
+}
+ table{
+    background-color: aliceblue;
+    color:navy;
+    font-size: 20px;
+}
+h4{
+    text-align: center;
+    font-size: 30px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    color:gold;
+}
+#deptlog{
+    color: rgb(252, 252, 252);
+    background-color: rgb(9, 1, 1);
+    font-weight: bold;
+    font-size: large;
+    cursor: pointer;
+}
+#submitButton{
+    color: rgb(252, 252, 252);
+    background-color: rgb(0, 3, 3);
+    font-weight: bold;
+    font-size: large;
+    cursor: pointer;
+}
+#returnButton{
+    color: rgb(252, 252, 252);
+    background-color: rgb(0, 3, 3);
+    font-weight: bold;
+    font-size: large;
+    cursor: pointer;
+}
+#addbook{
+    color: rgb(252, 252, 252);
+    background-color: rgb(0, 3, 3);
+    font-weight: bold;
+    font-size: large;
+    cursor: pointer;
+}
+#addPublisherBtn{
+    color: rgb(252, 252, 252);
+    background-color: rgb(0, 3, 3);
+    font-weight: bold;
+    font-size: large;
+    cursor: pointer;
+}
+#newstu{
+    color: rgb(252, 252, 252);
+    background-color: rgb(0, 3, 3);
+    font-weight: bold;
+    font-size: large;
+    cursor: pointer;
+}
+#logoutText{
+    text-decoration: underline; 
+    color: rgb(17, 255, 0); 
+    cursor: pointer;
+}
+#dueDateInput{
+    color:rgb(0, 21, 255);
+    font-size: larger;
+    font-weight: bold;
+    text-align: center;
+}
+select{
+    font-size: large;
+}
+input{
+    font-size: large;
+    font-weight: bold;
+}
+table{
+    size: 20vh;
+}
+h1{
+    color: rgb(115, 255, 0);
+    text-align: center;
+    font-weight: bold;
+    font-size: 10vh;
+}
+p2{
+    color:chocolate;
+    font-size:5vh;
+}
+#mt{
+    text-align: left;
+    font-size: 4vh;
+    font-weight: bold;
+    color: blue;
+    background-color: gray;
+    font-family:cursive;
+    
+}
+h3{
+    font-size: 40px;
+    color: blue;
+    text-align: center;
+}
+h5{
+    font-size: 30px;
+    color: cornflowerblue;
+}
+#idimg {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
+.image-container {
+    margin: 20px;
+    text-align: center;
+}
+
+.image-container img {
+    width: 200px; /* Fixed width for all images */
+    height: 200px; /* Fixed height for all images */
+    object-fit: cover; /* Ensures the image covers the entire container */
+    border-radius: 10px;
+}
+
+.image-container p {
+    margin-top: 10px;
+    color: #fff; /* Adjust text color as needed */
+    background-color: rgba(0, 0, 0, 0.5); /* Adjust background color and opacity as needed */
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+  
